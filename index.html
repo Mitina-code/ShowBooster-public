@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShowBooster — HTML-прототип</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#42484c;background:#fff;font:15px Arial,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #006873;outline-offset:3px}[hidden]{display:none!important}.welcome{width:min(85%,1250px);margin:7vh auto}.welcome header{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}.brand{font-weight:900;font-style:italic;letter-spacing:-.04em}.hero{padding:clamp(24px,4vw,55px);border-radius:26px;background:linear-gradient(110deg,#26b865,#007f90);color:#fff}.hero h1{margin-top:0;font-size:clamp(24px,3vw,40px)}.hero p{line-height:1.45;max-width:570px}.hero strong{display:block;margin-top:24px;font-size:clamp(20px,2.7vw,36px)}.start{display:block;margin:30px 0 0 auto;min-width: min(100%,260px)}.action{border:0;border-radius:7px;background:#3cdb82;color:#103821;padding:10px 24px;font-weight:bold}.link{border:0;background:transparent;color:inherit;padding:8px}.layout{min-height:100vh;display:grid;grid-template-columns:172px minmax(0,1fr)}aside{display:flex;flex-direction:column;gap:12px;padding:18px 12px;color:#fff;background:radial-gradient(ellipse at 5% 80%,#26baa0,transparent 65%),linear-gradient(155deg,#16834a,#11765d)}aside button{border:1px solid #ffffff70;color:inherit;background:#ffffff16;border-radius:15px;padding:7px}aside .brand{text-align:center}.events{display:grid;gap:7px}.events button[aria-pressed=true]{background:#e8fff3;color:#13482e}.back{margin-top:auto}.workspace{display:flex;flex-direction:column;min-width:0}.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 22px;border-bottom:1px solid #ddd}.screen{padding:24px;flex:1}.providers{text-align:center;padding-top:36px}.provider-list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}.provider{width:125px;min-height:108px;border:1px solid #eee;border-radius:14px;background:white;box-shadow:0 3px 4px #0002;color:#176480;font-weight:bold}.provider span{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:7px;border-radius:6px;color:#243140;background:var(--badge,#e5f5ff);font-size:13px}.loading{text-align:center;padding-top:22vh}.spinner{width:42px;height:42px;margin:18px auto;border:5px solid #ddd;border-top-color:#139963;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}h2{font-size:20px;margin-top:0}.toolbar{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.chart-row{display:flex;gap:20px;align-items:start}.chart-row .card{width:min(80%,900px)}.card{padding:14px;border:1px solid #eceeee;border-radius:8px;box-shadow:0 2px 4px #0002}.card p{margin:0;font-size:13px}.chart{display:block;width:100%;height:auto;margin-top:10px}.categories{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.tag{margin:-14px -14px 12px;padding:7px 12px;background:#34da87;color:#153a29;border-radius:7px 7px 0 0;font-weight:bold}.tag.yellow{background:#ead047}.footer{display:flex;flex-wrap:wrap;gap:10px 24px;background:#137a5b;color:white;padding:10px 20px;font-size:12px}.hall{max-width:760px;margin:12px auto}.zone{background:#f4f4f4;padding:8px;text-align:center;min-width:0}.zone h3{margin:0 0 7px;font-size:12px}.seat-grid{display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:3px}.seat{aspect-ratio:1;border:1px solid var(--ink);border-radius:1px}.seat.sold{background:var(--ink)}.rear{width:min(90%,560px);margin:0 auto 10px}.front{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}.stage{text-align:center;padding:8px;background:#eee;margin-top:10px}.legend{text-align:center;font-size:13px}.notice{min-height:1.2em;margin:8px 0;font-size:13px}dialog{border:0;border-radius:12px;padding:24px;max-width:calc(100% - 32px);box-shadow:0 12px 50px #0004}dialog::backdrop{background:#0005}@media(max-width:680px){.layout{grid-template-columns:1fr}aside{flex-direction:row;align-items:center;flex-wrap:wrap}.events{display:flex;flex-wrap:wrap}.back{margin:0}.screen{padding:16px}.chart-row{flex-direction:column}.chart-row .card{width:100%}.categories{grid-template-columns:1fr}.seat-grid{gap:1px}}
+</style>
+</head>
+<body>
+<main id="welcome" class="welcome">
+<header><span class="brand">SHOW⚡BOOSTER</span><button class="link" id="register">Зарегистрироваться</button></header>
+<section class="hero"><h1>Добро пожаловать в SHOW BOOSTER!</h1><p>Мы поможем Вам повысить эффективность Вашего мероприятия.</p><p>Система проанализирует мероприятия и даст советы и рекомендации по повышению эффективности.</p><strong>Зарабатывай больше! Зарабатывай проще!</strong></section>
+<button class="action start" data-go="providers">НАЧАТЬ</button>
+</main>
+<div id="app" class="layout" hidden>
+<aside aria-label="Навигация">
+<div class="brand">SHOW⚡BOOSTER</div><button data-go="providers">＋ Загрузить</button>
+<div id="eventList" class="events" hidden><strong>Мои мероприятия</strong></div>
+<button id="back" class="back">← Назад</button><button data-go="welcome">Выход</button>
+</aside>
+<main class="workspace">
+<header class="topbar"><span id="eventTitle"></span><span>Демо-профиль</span></header>
+<section id="providers" class="screen providers" hidden><h2>Загрузить мероприятия</h2><div class="provider-list" id="providerList"></div></section>
+<section id="loading" class="screen loading" hidden role="status"><strong>ПОДОЖДИТЕ, ИДЁТ ЗАГРУЗКА ДАННЫХ</strong><div class="spinner" aria-hidden="true"></div></section>
+<section id="sales" class="screen" hidden>
+<div class="toolbar"><h2>ДИНАМИКА ПРОДАЖ</h2><button class="action" data-go="providers">Загрузить</button></div>
+<div class="chart-row"><article class="card"><p>Динамика выкупа билетов, общая</p><div id="totalChart"></div></article><button class="action" data-go="seats">Подробнее</button></div>
+<div class="categories"><article class="card"><div class="tag">Всё отлично</div><p>Стандарт</p><div id="standardChart"></div></article><article class="card"><div class="tag yellow">Рекомендации по цене</div><p>Премиум</p><div id="premiumChart"></div></article></div>
+</section>
+<section id="seats" class="screen" hidden>
+<div class="toolbar"><h2>Схема зала</h2><button class="action" id="refresh">Обновить</button></div>
+<div class="hall" id="hall"></div><p class="legend">Закрашенные места выкуплены, места с контуром свободны.</p><p id="refreshStatus" class="notice" role="status"></p>
+</section>
+<footer id="metrics" class="footer" hidden></footer>
+</main>
+</div>
+<dialog id="registration"><h2>Регистрация</h2><p>Создание аккаунта недоступно в демонстрационной версии.</p><form method="dialog"><button class="action">Закрыть</button></form></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const sections = ['providers','loading','sales','seats'];
+const platforms = [
+  ['RedKassa','RED','#ffdce4'], ['TicketCloud','TicketCloud','#fff2a1'],
+  ['Яндекс','Яндекс','#ffdd50'], ['Kassir.ru','KASSIR','#ffc653'],
+  ['Ticketland','Ticketland','#ffc7da'], ['Кассы.ру','Кассы.ру','#e4d7ff']
+];
+// Все названия мероприятий, числа и места придуманы для этой локальной демонстрации.
+const events = [
+  {name:'Городской ритм', days:21, price:2400, demand:68},
+  {name:'Вечер света', days:28, price:1900, demand:52},
+  {name:'Летняя орбита', days:35, price:2100, demand:43}
+];
+let active = 0;
+let current = 'welcome';
+let platform = '';
+let timer;
+const format = new Intl.NumberFormat('ru-RU');
+const eventButtons = events.map((event,index) => {
+  const button = document.createElement('button');
+  button.textContent = event.name;
+  button.onclick = () => {active = index; show('sales');};
+  byId('eventList').append(button);
+  return button;
+});
+for (const [name, badge, color] of platforms) {
+  const button = document.createElement('button');
+  button.className = 'provider';
+  button.textContent = name;
+  const tag = document.createElement('span');
+  tag.textContent = badge;
+  tag.style.setProperty('--badge',color);
+  button.append(tag);
+  button.onclick = () => {
+    platform = name;
+    active = 0;
+    show('loading');
+    timer = setTimeout(() => show('sales'), 650);
+  };
+  byId('providerList').append(button);
+}
+function show(next) {
+  clearTimeout(timer);
+  current = next;
+  byId('welcome').hidden = next !== 'welcome';
+  byId('app').hidden = next === 'welcome';
+  for (const id of sections) byId(id).hidden = next !== id;
+  const hasEvent = next === 'sales' || next === 'seats';
+  for (const id of ['eventList','metrics']) byId(id).hidden = !hasEvent;
+  byId('eventTitle').textContent = hasEvent ? events[active].name + ' · ' + platform : 'ShowBooster';
+  if (hasEvent) {
+    eventButtons.forEach((button,index) => button.setAttribute('aria-pressed',String(index === active)));
+    renderEvent();
+  }
+  byId('refreshStatus').textContent = '';
+  if (next !== 'loading') {
+    const heading = byId(next).querySelector('h1,h2');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+function chart(points, color, label) {
+  const line = points.map((point,index) => (41 + index * 64) + ',' + (122 - point)).join(' ');
+  return '<svg class="chart" viewBox="0 0 640 150" role="img" aria-label="' + label + '">'
+    + [22,47,72,97,122].map(y => '<path d="M40 '+y+'H620" stroke="#e5e9e9"/>').join('')
+    + '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="3"/>'
+    + '<text x="40" y="144" fill="#546067" font-size="12">Начало продаж</text>'
+    + '<text x="620" y="144" text-anchor="end" fill="#546067" font-size="12">Сегодня</text></svg>';
+}
+const zones = [
+  {name:'Места 04', rows:4, columns:28, ink:'#5e9b23', rear:true},
+  {name:'Места 03', rows:3, columns:34, ink:'#9553b7', rear:true},
+  {name:'Места 01', rows:12, columns:10, ink:'#747c80'},
+  {name:'Места 02', rows:12, columns:22, ink:'#2487af'},
+  {name:'Места 01', rows:12, columns:10, ink:'#747c80'}
+];
+function renderHall(demand) {
+  let total = 0;
+  let sold = 0;
+  const hall = byId('hall');
+  hall.replaceChildren();
+  const front = document.createElement('div');
+  front.className = 'front';
+  zones.forEach((zone,zoneIndex) => {
+    const block = document.createElement('section');
+    block.className = zone.rear ? 'zone rear' : 'zone';
+    block.style.setProperty('--ink',zone.ink);
+    const title = document.createElement('h3');
+    const grid = document.createElement('div');
+    grid.className = 'seat-grid';
+    grid.style.setProperty('--columns',zone.columns);
+    grid.setAttribute('aria-hidden','true');
+    let zoneSold = 0;
+    const capacity = zone.rows * zone.columns;
+    for (let index = 0; index < capacity; index++) {
+      const seat = document.createElement('span');
+      const occupied = (index * 37 + zoneIndex * 13 + Math.floor(index / zone.columns) * 11) % 100 < demand;
+      seat.className = occupied ? 'seat sold' : 'seat';
+      if (occupied) zoneSold++;
+      grid.append(seat);
+    }
+    title.textContent = zone.name + ' · ' + zoneSold + '/' + capacity;
+    block.append(title,grid);
+    (zone.rear ? hall : front).append(block);
+    sold += zoneSold;
+    total += capacity;
+  });
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  stage.textContent = 'СЦЕНА';
+  hall.append(front,stage);
+  return {sold,total};
+}
+function renderEvent() {
+  const event = events[active];
+  const {sold,total} = renderHall(event.demand);
+  const series = [4,10,8,27,29,25,48,57,65,75].map(value => value * event.demand / 68);
+  byId('totalChart').innerHTML = chart(series,'#008994','Рост продаж с начала до текущего дня');
+  byId('standardChart').innerHTML = chart(series.map(value => value * .88),'#279993','Динамика продаж стандартных билетов');
+  byId('premiumChart').innerHTML = chart(series.map((value,index) => value * .72 + index),'#367fa5','Динамика продаж билетов премиум');
+  byId('metrics').textContent = 'Дней до мероприятия: ' + event.days + '  ·  Продано: ' + sold + ' / ' + total + '  ·  Выручка: ' + format.format(sold * event.price) + ' ₽';
+}
+document.querySelectorAll('[data-go]').forEach(button => button.onclick = () => show(button.dataset.go));
+byId('back').onclick = () => show(({providers:'welcome',loading:'providers',sales:'providers',seats:'sales'})[current]);
+byId('register').onclick = () => byId('registration').showModal();
+byId('refresh').onclick = () => {
+  renderEvent();
+  byId('refreshStatus').textContent = 'Демонстрационная схема обновлена.';
+};
+</script>
+</body>
+</html>
